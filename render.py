@@ -74,8 +74,8 @@ final_video.write_videofile("youtube_ready_video.mp4", fps=24, codec="libx264", 
 print("4. Video rendered cleanly! Handing off to upload.py...", flush=True)
 
 if not is_short:
-    base_video.save_frame("frame_bg.jpg", t=min(2.0, target_duration / 2.0))
-    thumb_bg = ImageEnhance.Color(ImageEnhance.Contrast(Image.open("frame_bg.jpg").convert("RGB").resize((1280, 720))).enhance(1.35)).enhance(1.25)
+    base_video.save_frame("frame_bg.png", t=min(2.0, target_duration / 2.0))
+    thumb_bg = ImageEnhance.Color(ImageEnhance.Contrast(Image.open("frame_bg.png").convert("RGB").resize((1280, 720))).enhance(1.35)).enhance(1.25)
     grad = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
     g_draw = ImageDraw.Draw(grad)
     for x in range(1280):
